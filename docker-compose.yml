@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - aea-network
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    depends_on:
+      - codec-service
+    networks:
+      - aea-network
+
+  codec-service:
+    build:
+      context: ./codec-service
+    ports:
+      - "4000:4000"
+    networks:
+      - aea-network
+
+networks:
+  aea-network:
+    driver: bridge
